@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+# Preserve exact bytes of vendor files and hash-checked runtime resources.
+vendor/** -text
+runs/** -text whitespace=cr-at-eol
+go1_hardware.json -text
+*.npz binary
+*.onnx binary
+*.stl binary
+*.png binary

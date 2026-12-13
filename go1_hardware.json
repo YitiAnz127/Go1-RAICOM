@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "robot": "Unitree Go1",
+  "verified_on": "2026-12-12",
+  "physical_unit": {
+    "edition": null,
+    "verified": false,
+    "legged_sport_version": null,
+    "firmware_version": null,
+    "available_high_level_sdk": null,
+    "available_low_level_sdk": null,
+    "installed_camera_devices": null,
+    "installed_ultrasonic_devices": null,
+    "calibration": null,
+    "standing_envelope_with_fixture_m": null,
+    "loaded_mass_kg": null
+  },
+  "legacy_ultrasonic": {
+    "source": "edu",
+    "scope": "Older Go1 hardware only; newer versions omit the probes",
+    "directions": ["front", "left", "right"],
+    "valid_distance_open_interval_m": [0.0, 2.0],
+    "no_echo_m": 2.0,
+    "stale_m": 10.0,
+    "individual_probe_approx_hz": 30
+  },
+  "body_frame": {"x": "forward", "y": "left", "z": "up", "imu_quaternion": "wxyz"},
+  "product": {
+    "source": "product_cn",
+    "nominal_mass_kg": 12,
+    "folded_dimensions_lwh_m": [0.588, 0.22, 0.29],
+    "editions": {
+      "Air": {"stereo_pairs": 1, "rated_speed_upper_mps": 2.5, "approx_load_kg": 4, "research_and_python": "not_listed_as_supported", "physical_foot_sensors": false},
+      "Pro": {"stereo_pairs": 5, "rated_speed_upper_mps": 3.5, "approx_load_kg": 4, "research_and_python": "not_listed_as_supported", "physical_foot_sensors": false},
+      "Max": {"stereo_pairs": 5, "rated_speed_upper_mps": 3.5, "approx_load_kg": 5, "research_and_python": "partial_check_unit", "physical_foot_sensors": false},
+      "Edu": {"stereo_pairs": 5, "rated_speed_upper_mps": 3.7, "approx_load_kg": 6, "research_and_python": "listed_as_supported", "physical_foot_sensors": true}
+    }
+  },
+  "joint_order": [
+    "FR_hip_joint", "FR_thigh_joint", "FR_calf_joint",
+    "FL_hip_joint", "FL_thigh_joint", "FL_calf_joint",
+    "RR_hip_joint", "RR_thigh_joint", "RR_calf_joint",
+    "RL_hip_joint", "RL_thigh_joint", "RL_calf_joint"
+  ],
+  "sdk_motor_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+  "joint_axes_per_leg": [[1, 0, 0], [0, 1, 0], [0, 1, 0]],
+  "urdf_position_limits_rad": [
+    [-0.863, 0.863], [-0.686, 4.501], [-2.818, -0.888],
+    [-0.863, 0.863], [-0.686, 4.501], [-2.818, -0.888],
+    [-0.863, 0.863], [-0.686, 4.501], [-2.818, -0.888],
+    [-0.863, 0.863], [-0.686, 4.501], [-2.818, -0.888]
+  ],
+  "sdk_position_limits_rad": [
+    [-1.047, 1.047], [-0.663, 2.966], [-2.721, -0.837],
+    [-1.047, 1.047], [-0.663, 2.966], [-2.721, -0.837],
+    [-1.047, 1.047], [-0.663, 2.966], [-2.721, -0.837],
+    [-1.047, 1.047], [-0.663, 2.966], [-2.721, -0.837]
+  ],
+  "training_command_limits_rad": [
+    [-0.863, 0.863], [-0.663, 2.966], [-2.721, -0.888],
+    [-0.863, 0.863], [-0.663, 2.966], [-2.721, -0.888],
+    [-0.863, 0.863], [-0.663, 2.966], [-2.721, -0.888],
+    [-0.863, 0.863], [-0.663, 2.966], [-2.721, -0.888]
+  ],
+  "velocity_limits_rad_s": [30.1, 30.1, 20.06, 30.1, 30.1, 20.06, 30.1, 30.1, 20.06, 30.1, 30.1, 20.06],
+  "effort_limits_nm": [23.7, 23.7, 35.55, 23.7, 23.7, 35.55, 23.7, 23.7, 35.55, 23.7, 23.7, 35.55],
+  "default_pose_rad": [0.1, 0.9, -1.8, -0.1, 0.9, -1.8, 0.1, 0.9, -1.8, -0.1, 0.9, -1.8],
+  "parameter_provenance": {
+    "joint_order": ["sdk_indices", "urdf", "simulation"],
+    "urdf_position_limits_rad": ["urdf", "xacro_const"],
+    "sdk_position_limits_rad": ["sdk_constants"],
+    "training_command_limits_rad": "Derived intersection of URDF positions and SDK constants; applies to commanded targets in the proposed simulation profile.",
+    "velocity_limits_rad_s": ["urdf"],
+    "effort_limits_nm": ["urdf"],
+    "default_pose_rad": "Shared training reference pose in both Weeble policy exports, not a measured or vendor-mandated posture."
+  },
+  "geometry": {
+    "source": ["xacro_const", "xacro_leg", "xacro_robot"],
+    "trunk_collision_box_lwh_m": [0.3762, 0.0935, 0.114],
+    "hip_origins_trunk_m": [[0.1881, -0.04675, 0.0], [0.1881, 0.04675, 0.0], [-0.1881, -0.04675, 0.0], [-0.1881, 0.04675, 0.0]],
+    "thigh_lateral_offsets_m": [-0.08, 0.08, -0.08, 0.08],
+    "thigh_length_m": 0.213,
+    "calf_length_m": 0.213,
+    "urdf_foot_radius_m": 0.02,
+    "imu_xyz_trunk_m": [-0.01592, -0.06659, -0.00617],
+    "trunk_mass_kg": 5.204,
+    "trunk_com_m": [0.0223, 0.002, -0.0005]
+  },
+  "cameras": {
+    "scope": "Go1 Edu documentation and nominal Unitree ROS camera-link transforms",
+    "sources": ["edu", "xacro_robot", "xacro_camera", "camera_sdk"],
+    "raw_stereo_rgb_px": [1856, 800],
+    "rgb_hz": 30,
+    "rgb_shutter": "global",
+    "rgb_sensor_fov_deg": 222,
+    "depth_technology": "stereo",
+    "depth_range_m": [0.10, 0.85],
+    "depth_fov_exclusive_upper_deg": 180,
+    "depth_default_px": [464, 400],
+    "depth_max_hz": 30,
+    "nominal_transforms_parent": "trunk",
+    "camera_link_to_optical_rpy_rad": [-1.570796326795, 0, -1.570796326795],
+    "intrinsics": null,
+    "distortion_coefficients": null,
+    "mounts": {
+      "front": {"link": "camera_face", "xyz_m": [0.2785, 0.0125, 0.0167], "rpy_rad": [3.14159265359, 0, 0], "host": null, "device": 1, "example_port": 9201},
+      "chin": {"link": "camera_chin", "xyz_m": [0.2522, 0.0125, -0.0436], "rpy_rad": [3.14159265359, 1.570796326795, 0], "host": null, "device": 0, "example_port": 9202},
+      "left": {"link": "camera_left", "xyz_m": [-0.066, 0.082, -0.0176], "rpy_rad": [3.14159265359, 0.2618, 1.570796326795], "host": null, "device": 0, "example_port": 9203},
+      "right": {"link": "camera_right", "xyz_m": [-0.041, -0.082, -0.0176], "rpy_rad": [3.14159265359, 0.2618, -1.570796326795], "host": null, "device": 1, "example_port": 9204},
+      "belly": {"link": "camera_rearDown", "xyz_m": [-0.0825, 0.0125, -0.04365], "rpy_rad": [3.14159265359, 1.570796326795, 0], "host": null, "device": 0, "example_port": 9205}
+    },
+    "gazebo_plugin_only": {"horizontal_fov_rad": 2.094, "resolution_px": [928, 800], "update_hz": 16, "stereo_baseline_m": 0.025, "point_cloud_cutoff_m": [0.1, 1.5], "render_clip_m": [0.1, 5.0]}
+  },
+  "sdk": {
+    "source": ["sdk", "sdk_packet", "sdk_walk", "sdk_position"],
+    "repository": "unitreerobotics/unitree_legged_sdk",
+    "branch": "go1",
+    "version": "3.8.6",
+    "minimum_sport_for_version": "1.36.0",
+    "minimum_firmware_by_hardware": {"H0.1.7": "0.1.35", "H0.1.9": "0.1.35"},
+    "example_dt_s": 0.002,
+    "example_high": {"target_ip": null, "target_port": 8082, "local_port": 8090, "level": 238, "velocity_mode": 2},
+    "example_low": {"target_ip": null, "target_port": 8007, "local_port": 8090, "level": 255, "joint_fields": ["q", "dq", "tau", "Kp", "Kd"]}
+  },
+  "simulation": {
+    "asset": "vendor/weeble/assets/go1/walk.xml",
+    "flat_policy": "vendor/weeble/policies/go1-walk-s0.json",
+    "rough_policy": "vendor/weeble/policies/go1-walk-rough-s0.json",
+    "model_mass_kg": 12.743448,
+    "hip_thigh_calf_kg_per_leg": [0.68, 1.009, 0.195862],
+    "foot_radius_m": 0.023,
+    "physics_dt_s": 0.004,
+    "substeps": 5,
+    "control_dt_s": 0.02,
+    "action_scale_rad": 0.5,
+    "actuator_position_gain": 35.0,
+    "joint_damping": 0.5,
+    "reset_z_m": {"flat_policy": 0.278, "rough_policy": 0.35},
+    "trained_command_ranges_vx_vy_yaw": [[-1.5, 1.5], [-0.8, 0.8], [-1.2, 1.2]],
+    "viewer_cameras": ["track", "top", "side", "back"]
+  },
+  "sources": {
+    "product_cn": "https://www.unitree.com/cn/go1/",
+    "product_en": "https://www.unitree.com/go1/",
+    "edu": "https://github.com/UnitreeSupport/Unitree_Docs/blob/master/docs/get_started/Go1_Edu.md",
+    "camera_sdk": "https://github.com/unitreerobotics/UnitreecameraSDK",
+    "urdf": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go1_description/urdf/go1.urdf",
+    "xacro_const": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go1_description/xacro/const.xacro",
+    "xacro_leg": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go1_description/xacro/leg.xacro",
+    "xacro_robot": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go1_description/xacro/robot.xacro",
+    "xacro_camera": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go1_description/xacro/depthCamera.xacro",
+    "sdk": "https://github.com/unitreerobotics/unitree_legged_sdk/tree/go1",
+    "sdk_constants": "https://github.com/unitreerobotics/unitree_legged_sdk/blob/go1/include/unitree_legged_sdk/go1_const.h",
+    "sdk_indices": "https://github.com/unitreerobotics/unitree_legged_sdk/blob/go1/include/unitree_legged_sdk/quadruped.h",
+    "sdk_packet": "https://github.com/unitreerobotics/unitree_legged_sdk/blob/go1/include/unitree_legged_sdk/comm.h",
+    "sdk_walk": "https://github.com/unitreerobotics/unitree_legged_sdk/blob/go1/example/example_walk.cpp",
+    "sdk_position": "https://github.com/unitreerobotics/unitree_legged_sdk/blob/go1/example/example_position.cpp",
+    "simulation": "https://github.com/mottopanikeiku/weeble/tree/60878341072256ccc68f6118ec23a298c55e1bb9"
+  }
+}

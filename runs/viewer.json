@@ -1,0 +1,81 @@
+{
+  "revision": "go1-walk-1213",
+  "robot": "Unitree Go1",
+  "hardware": "go1_hardware.json",
+  "manual_feedback": "runs/mini2_go1_20261212/fit.json",
+  "motion": {
+    "weights": "runs/go1_selected_b/motion.npz",
+    "servo": {
+      "dt": 0.002,
+      "iterations": 10,
+      "fraction": 0.42,
+      "brake": 3.35,
+      "margin": 0.1,
+      "lead": 0.018,
+      "spring": 2.7
+    }
+  },
+  "imitation": {
+    "directory": "runs/go1_selected_b",
+    "turn_feedback": true,
+    "servo": {
+      "dt": 0.002,
+      "iterations": 10,
+      "fraction": 0.42,
+      "brake": 3.35,
+      "margin": 0.1,
+      "lead": 0.018,
+      "spring": 2.7
+    }
+  },
+  "terrain_profile": {
+    "extra_wait": 0.55,
+    "lock_edge": true,
+    "low_speed_bias": 0.075,
+    "yaw_gain": 1.12,
+    "flat": false,
+    "lift_gain": 0.8917910716297287,
+    "crossing_speed": 0.404721266556226,
+    "brace": 0.5665484275534944,
+    "step_lift": 0.07359412326688533,
+    "integration_ms": 2,
+    "hip_lift": 0.7059373021437543,
+    "bend_bias": -0.06452703916296446,
+    "velocity_damping": 0.08335004260363964,
+    "brake_at": 0.54,
+    "rate_guard": 3.1,
+    "slew_fraction": 0.56,
+    "grade_velocity": 0.64,
+    "grade_raise": 0.018,
+    "grade_memory": 3.5
+  },
+  "terrain_controller": "outdoor_incline.InclineControl",
+  "terrain_model": "runs/unified_depth_gpu_20261212/vision.onnx",
+  "passage_replay": "runs/pass_equal_verified_dec13",
+  "sha256": {
+    "go1_hardware.json": "a1ff76d37390d505f5a6c652019c54cf26b47078968c16eb78d2da906ed9bf13",
+    "runs/go1_selected_b/motion.npz": "1caf231c9d128b2f4ec4c0968d726a9e223dfa597323d6430b4baaa39b5c7125",
+    "runs/go1_selected_b/selection.json": "36ea763b7ba12f5e543840b0eef09c0c84419a6bb7353b4c47263f4fc4871dc0",
+    "runs/go1_selected_b/squat.npz": "dc3090a0f615ceefcfe6040571f7acc6c292054679738c5c37962c17d6f3d673",
+    "runs/mini2_go1_20261212/fit.json": "ca3d8a5cf2ca63807c5d3d3636c5153229cdb38512ed8e00f8d9751a8847f3f6",
+    "runs/pass_equal_verified_dec13/paired_poses.npz": "a02d7768c74ea43a3a033ca377f16a536525f6bc3506c6ebc2b87ebf882f5f51",
+    "runs/pass_equal_verified_dec13/passage.json": "8dc724c00961f227e6afac7edc858763af983d7a547921e67c734fe9dc2db2a1",
+    "runs/unified_depth_gpu_20261212/reference.controller.json": "95eea7b754d5e7fc232a96af5d9295a330a8b5f12e0d746e70004d31afb48b86",
+    "runs/unified_depth_gpu_20261212/reference.onnx": "80c8620ef5aa7995b1324c033cf0f971ec5d3ffb6a38bd12f34e9530ec7e8bfc",
+    "runs/unified_depth_gpu_20261212/vision.controller.json": "50f31130f9de316140e3aaa66330e93bf1c2f93ff340a05b0afa96d0b19243a4",
+    "runs/unified_depth_gpu_20261212/vision.onnx": "65ce54627bf523b58cf640420b4513dcca0945e7fedb2b4067d4d8221bedef09",
+    "runs/walk_dec13_pm/field.json": "97f139218b8bdd13c0ef209b72a796ba5e01cf6cb6de7d63d509834bc4af2b33",
+    "vendor/weeble/LICENSE": "86c3b27ce176e79b04c54146f9c73453e6e3d2b52e02a5f27ad9caead5ba2b7a",
+    "vendor/weeble/assets/go1/LICENSE-Menagerie": "2b794acf1e250f5545ae5a47d81e5685ea5488ce077d1087ed8be5f81e9ba5c0",
+    "vendor/weeble/assets/go1/LICENSE-Playground": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "vendor/weeble/assets/go1/assets/calf.stl": "ad3685e132454fd64e4ca3e5089f0d812fb53958e95c14913a22e3193e9e9ed8",
+    "vendor/weeble/assets/go1/assets/hip.stl": "b6599b9dd2751ebd87449203223f5683a6c235268b76fcc443e00e0d974a06c0",
+    "vendor/weeble/assets/go1/assets/thigh.stl": "bbf7c0a441323088c59276dbec8a32e708a1c61f42d30a6f6775176366ea23f8",
+    "vendor/weeble/assets/go1/assets/thigh_mirror.stl": "1a90b89de47a57cb12a2d703f6b008a6ace8a1890a381c27723296fd0d00b9d8",
+    "vendor/weeble/assets/go1/assets/trunk.stl": "051a57995dc6f892fc9bc53cd94e9a894f3dc209fd646e94d55d764150013970",
+    "vendor/weeble/assets/go1/walk.provenance.json": "257ef4e3b1d4349d6551a4f58bae5712ae21fff46d1cd545866bacbf9aab9f4c",
+    "vendor/weeble/assets/go1/walk.xml": "5f9e9cbae6732c9da3a6b6db9d6d48529ed7652d2c23ae5bda69f9191b7f162f",
+    "vendor/weeble/policies/go1-walk-rough-s0.json": "ff3e23520b9a929351b7e4de7079dd77f3ab933a7b265829f14c0cce49946a17",
+    "vendor/weeble/policies/go1-walk-s0.json": "42138b2b29663a8f72575af7354ab59b60f381446ee9e4ec2b45d83a0881a982"
+  }
+}

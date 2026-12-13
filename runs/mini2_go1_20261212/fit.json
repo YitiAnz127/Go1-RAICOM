@@ -1,0 +1,473 @@
+{
+  "seed": 20261209,
+  "calibration_seeds": [
+    61039,
+    61067,
+    61191
+  ],
+  "profiles": [
+    [
+      [
+        1.5,
+        0.078,
+        0.0
+      ],
+      [
+        1.6,
+        0.161,
+        0.0
+      ],
+      [
+        1.2,
+        0.112,
+        0.0
+      ]
+    ],
+    [
+      [
+        1.5,
+        0.128,
+        0.41
+      ],
+      [
+        1.6,
+        0.125,
+        -0.61
+      ],
+      [
+        1.2,
+        0.135,
+        0.0
+      ]
+    ],
+    [
+      [
+        1.3,
+        0.09,
+        -0.45
+      ],
+      [
+        1.7,
+        0.15,
+        0.11
+      ],
+      [
+        1.3,
+        0.11,
+        0.59
+      ]
+    ]
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "parameters": {
+        "vx_intercept": 0.13,
+        "turn_discount": 0.11,
+        "yaw_scale": 1.2,
+        "thigh_feedback": 1.25
+      },
+      "loss": 0.6777788969539782
+    },
+    {
+      "epoch": 1,
+      "parameters": {
+        "vx_intercept": 0.08816104730099694,
+        "turn_discount": 0.13155873728696024,
+        "yaw_scale": 0.9872893935556617,
+        "thigh_feedback": 1.4470719907393237
+      },
+      "loss": 0.7017289556198408
+    },
+    {
+      "epoch": 1,
+      "parameters": {
+        "vx_intercept": 0.14133063817972996,
+        "turn_discount": 0.1211549062426077,
+        "yaw_scale": 0.9801778447065396,
+        "thigh_feedback": 1.112777789402755
+      },
+      "loss": 0.7024131560422684
+    },
+    {
+      "epoch": 1,
+      "parameters": {
+        "vx_intercept": 0.09413578752042566,
+        "turn_discount": 0.06903829798862099,
+        "yaw_scale": 1.1865249289483049,
+        "thigh_feedback": 0.5586260156971813
+      },
+      "loss": 0.7428057913000586
+    },
+    {
+      "epoch": 1,
+      "parameters": {
+        "vx_intercept": 0.11746348414881522,
+        "turn_discount": 0.11663891812538775,
+        "yaw_scale": 1.326346389506267,
+        "thigh_feedback": 1.2592187060866797
+      },
+      "loss": 0.6802722575038884
+    },
+    {
+      "epoch": 1,
+      "parameters": {
+        "vx_intercept": 0.185,
+        "turn_discount": 0.0632174605402174,
+        "yaw_scale": 1.3008935724845105,
+        "thigh_feedback": 1.1281976295069778
+      },
+      "loss": 0.7982346986810853
+    },
+    {
+      "epoch": 1,
+      "parameters": {
+        "vx_intercept": 0.1393111156943273,
+        "turn_discount": 0.21734878470795344,
+        "yaw_scale": 1.45,
+        "thigh_feedback": 1.06038413299249
+      },
+      "loss": 0.7913207053329642
+    },
+    {
+      "epoch": 1,
+      "parameters": {
+        "vx_intercept": 0.10776365107158015,
+        "turn_discount": 0.05367214865310902,
+        "yaw_scale": 1.3903700203422613,
+        "thigh_feedback": 0.7517876945915078
+      },
+      "loss": 0.7548155727396403
+    },
+    {
+      "epoch": 1,
+      "parameters": {
+        "vx_intercept": 0.10349914043157796,
+        "turn_discount": 0.11445990583316744,
+        "yaw_scale": 1.1718557432107175,
+        "thigh_feedback": 2.3
+      },
+      "loss": 0.5790683981061148
+    },
+    {
+      "epoch": 1,
+      "parameters": {
+        "vx_intercept": 0.13994074997988806,
+        "turn_discount": 0.06949446253655438,
+        "yaw_scale": 1.1546929807673594,
+        "thigh_feedback": 2.3
+      },
+      "loss": 0.5860700603735043
+    },
+    {
+      "epoch": 2,
+      "parameters": {
+        "vx_intercept": 0.12447996347048867,
+        "turn_discount": 0.09798478945657395,
+        "yaw_scale": 1.1755162413260256,
+        "thigh_feedback": 1.95
+      },
+      "loss": 0.5828475910701729
+    },
+    {
+      "epoch": 2,
+      "parameters": {
+        "vx_intercept": 0.13326714720621338,
+        "turn_discount": 0.10368622870304531,
+        "yaw_scale": 1.165875651995216,
+        "thigh_feedback": 2.253869415063762
+      },
+      "loss": 0.5883403790349891
+    },
+    {
+      "epoch": 2,
+      "parameters": {
+        "vx_intercept": 0.10259012160687357,
+        "turn_discount": 0.10068530343942282,
+        "yaw_scale": 1.1881419911029292,
+        "thigh_feedback": 2.2600105277978075
+      },
+      "loss": 0.5616521173477586
+    },
+    {
+      "epoch": 2,
+      "parameters": {
+        "vx_intercept": 0.13456011435993095,
+        "turn_discount": 0.09545811749557054,
+        "yaw_scale": 1.1872085176928089,
+        "thigh_feedback": 1.96075314725385
+      },
+      "loss": 0.5809184090500729
+    },
+    {
+      "epoch": 2,
+      "parameters": {
+        "vx_intercept": 0.12394730127683881,
+        "turn_discount": 0.08255059517327215,
+        "yaw_scale": 1.1817023153695356,
+        "thigh_feedback": 2.2825406743908037
+      },
+      "loss": 0.5511130908969751
+    },
+    {
+      "epoch": 2,
+      "parameters": {
+        "vx_intercept": 0.13029871473744867,
+        "turn_discount": 0.10482235132050882,
+        "yaw_scale": 1.1786891151576788,
+        "thigh_feedback": 1.477832183914283
+      },
+      "loss": 0.6445562332710341
+    },
+    {
+      "epoch": 2,
+      "parameters": {
+        "vx_intercept": 0.12051028668872392,
+        "turn_discount": 0.09661306227525171,
+        "yaw_scale": 1.171259667961856,
+        "thigh_feedback": 2.0541104373418535
+      },
+      "loss": 0.5891038350605222
+    },
+    {
+      "epoch": 2,
+      "parameters": {
+        "vx_intercept": 0.1216630314005133,
+        "turn_discount": 0.08307426049246891,
+        "yaw_scale": 1.2085632754425943,
+        "thigh_feedback": 2.0272418201259956
+      },
+      "loss": 0.5911192868878268
+    },
+    {
+      "epoch": 2,
+      "parameters": {
+        "vx_intercept": 0.1285459296285673,
+        "turn_discount": 0.07134477567354279,
+        "yaw_scale": 1.1798025798096914,
+        "thigh_feedback": 2.3
+      },
+      "loss": 0.6005141005025175
+    },
+    {
+      "epoch": 2,
+      "parameters": {
+        "vx_intercept": 0.12106097981066005,
+        "turn_discount": 0.0485202170357571,
+        "yaw_scale": 1.1445497069761246,
+        "thigh_feedback": 2.2714888709742054
+      },
+      "loss": 0.5729217103700549
+    },
+    {
+      "epoch": 3,
+      "parameters": {
+        "vx_intercept": 0.11586613423145747,
+        "turn_discount": 0.07725203854948402,
+        "yaw_scale": 1.1714646711495298,
+        "thigh_feedback": 2.2713466910542723
+      },
+      "loss": 0.5787783458158926
+    },
+    {
+      "epoch": 3,
+      "parameters": {
+        "vx_intercept": 0.10823059940910404,
+        "turn_discount": 0.07453267645655698,
+        "yaw_scale": 1.174059661447573,
+        "thigh_feedback": 2.192343747312705
+      },
+      "loss": 0.5821331745466213
+    },
+    {
+      "epoch": 3,
+      "parameters": {
+        "vx_intercept": 0.10734559278285906,
+        "turn_discount": 0.09615713229821768,
+        "yaw_scale": 1.1742862511208032,
+        "thigh_feedback": 2.3
+      },
+      "loss": 0.5473229511922885
+    },
+    {
+      "epoch": 3,
+      "parameters": {
+        "vx_intercept": 0.12360722185445115,
+        "turn_discount": 0.09829554642171905,
+        "yaw_scale": 1.1454781413745958,
+        "thigh_feedback": 2.268133813803873
+      },
+      "loss": 0.5708024631281443
+    },
+    {
+      "epoch": 3,
+      "parameters": {
+        "vx_intercept": 0.12454299391548132,
+        "turn_discount": 0.07552229650900635,
+        "yaw_scale": 1.1594231324207316,
+        "thigh_feedback": 2.279453217005933
+      },
+      "loss": 0.5955560671681548
+    },
+    {
+      "epoch": 3,
+      "parameters": {
+        "vx_intercept": 0.1332984746700558,
+        "turn_discount": 0.09113960140265903,
+        "yaw_scale": 1.154949344804242,
+        "thigh_feedback": 2.187990445297152
+      },
+      "loss": 0.5557348426012892
+    },
+    {
+      "epoch": 3,
+      "parameters": {
+        "vx_intercept": 0.10897509649306203,
+        "turn_discount": 0.09951121738781589,
+        "yaw_scale": 1.179445126371589,
+        "thigh_feedback": 2.233697498999988
+      },
+      "loss": 0.56684052323995
+    },
+    {
+      "epoch": 3,
+      "parameters": {
+        "vx_intercept": 0.11509093527539221,
+        "turn_discount": 0.10442955147521897,
+        "yaw_scale": 1.1660634972191586,
+        "thigh_feedback": 2.3
+      },
+      "loss": 0.56594181058105
+    },
+    {
+      "epoch": 3,
+      "parameters": {
+        "vx_intercept": 0.1187580686087922,
+        "turn_discount": 0.10432300827277781,
+        "yaw_scale": 1.1826335133884178,
+        "thigh_feedback": 2.2397048194423
+      },
+      "loss": 0.5791558396736642
+    },
+    {
+      "epoch": 3,
+      "parameters": {
+        "vx_intercept": 0.10074950719759514,
+        "turn_discount": 0.07337078994840582,
+        "yaw_scale": 1.1734805034369569,
+        "thigh_feedback": 2.277507769359706
+      },
+      "loss": 0.5495807981168735
+    },
+    {
+      "epoch": 4,
+      "parameters": {
+        "vx_intercept": 0.11379785821683668,
+        "turn_discount": 0.08688917454976085,
+        "yaw_scale": 1.1675720331206676,
+        "thigh_feedback": 2.255166071552286
+      },
+      "loss": 0.5771206375576741
+    },
+    {
+      "epoch": 4,
+      "parameters": {
+        "vx_intercept": 0.11125065835102699,
+        "turn_discount": 0.09458831394776523,
+        "yaw_scale": 1.152159317525205,
+        "thigh_feedback": 2.2504938512549324
+      },
+      "loss": 0.578573240689069
+    },
+    {
+      "epoch": 4,
+      "parameters": {
+        "vx_intercept": 0.099412620176417,
+        "turn_discount": 0.0753123652548555,
+        "yaw_scale": 1.188270101645321,
+        "thigh_feedback": 2.233716856695774
+      },
+      "loss": 0.5833550093235909
+    },
+    {
+      "epoch": 4,
+      "parameters": {
+        "vx_intercept": 0.1072762391892413,
+        "turn_discount": 0.07168015293715578,
+        "yaw_scale": 1.1778697795235233,
+        "thigh_feedback": 2.2378407804613945
+      },
+      "loss": 0.5687882907994685
+    },
+    {
+      "epoch": 4,
+      "parameters": {
+        "vx_intercept": 0.12616392031697712,
+        "turn_discount": 0.08341323470338657,
+        "yaw_scale": 1.1651368355420655,
+        "thigh_feedback": 2.2558712507740104
+      },
+      "loss": 0.5814714953652214
+    },
+    {
+      "epoch": 4,
+      "parameters": {
+        "vx_intercept": 0.1275039364471629,
+        "turn_discount": 0.07934873795322624,
+        "yaw_scale": 1.1692440491900815,
+        "thigh_feedback": 2.3
+      },
+      "loss": 0.5384543829513814
+    },
+    {
+      "epoch": 4,
+      "parameters": {
+        "vx_intercept": 0.10341762571767427,
+        "turn_discount": 0.0884988058988941,
+        "yaw_scale": 1.168500437825751,
+        "thigh_feedback": 2.2401840239900253
+      },
+      "loss": 0.5873249358638474
+    },
+    {
+      "epoch": 4,
+      "parameters": {
+        "vx_intercept": 0.09947189357800598,
+        "turn_discount": 0.07607739086275861,
+        "yaw_scale": 1.1964090204310482,
+        "thigh_feedback": 2.184343320600129
+      },
+      "loss": 0.55964245270949
+    },
+    {
+      "epoch": 4,
+      "parameters": {
+        "vx_intercept": 0.12482935050562355,
+        "turn_discount": 0.10010619461409806,
+        "yaw_scale": 1.1636394299421737,
+        "thigh_feedback": 2.144895539464467
+      },
+      "loss": 0.5917404083118665
+    },
+    {
+      "epoch": 4,
+      "parameters": {
+        "vx_intercept": 0.09842229131090623,
+        "turn_discount": 0.10088956877425023,
+        "yaw_scale": 1.1545613314591743,
+        "thigh_feedback": 2.17078401744131
+      },
+      "loss": 0.5877787377606198
+    }
+  ],
+  "winner": {
+    "epoch": 4,
+    "parameters": {
+      "vx_intercept": 0.1275039364471629,
+      "turn_discount": 0.07934873795322624,
+      "yaw_scale": 1.1692440491900815,
+      "thigh_feedback": 2.3
+    },
+    "loss": 0.5384543829513814
+  }
+}

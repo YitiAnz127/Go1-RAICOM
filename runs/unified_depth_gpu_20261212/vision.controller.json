@@ -1,0 +1,33 @@
+{
+  "settings": {
+    "person_threshold": 0.380828,
+    "lift_factor": 1.063199,
+    "traversal_speed": 0.324523,
+    "cruise_speed": 0.372685
+  },
+  "support": {
+    "speed": 0.38,
+    "extra_lift": 0.03,
+    "yaw_gain": 1.0
+  },
+  "finish": {
+    "extra_speed_mps": 0.04
+  },
+  "stability": 1.0,
+  "variant": "crossing_release",
+  "controller_module": "crossing_release",
+  "temporal_alpha": 0.0,
+  "fusion": {
+    "weight": 0.8,
+    "margin": 0.12,
+    "heads": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "reference": "reference.onnx"
+  },
+  "corridor_gain": 1.0,
+  "clear_time": 0.43
+}

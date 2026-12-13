@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "person_threshold": 0.380828,
+    "lift_factor": 1.063199,
+    "traversal_speed": 0.324523,
+    "cruise_speed": 0.372685
+  },
+  "selected": "cem_generation_5",
+  "variant": "finish",
+  "stability": 1.0,
+  "support": {
+    "speed": 0.38,
+    "extra_lift": 0.03,
+    "yaw_gain": 1.0
+  },
+  "finish": {
+    "extra_speed_mps": 0.04
+  }
+}

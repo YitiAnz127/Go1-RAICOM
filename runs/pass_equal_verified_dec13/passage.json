@@ -1,0 +1,458 @@
+{
+  "revision": "go1-walk-1213",
+  "source_sha": "eb6a03c5b1a9a19db318a15e91892d4b2ff5a3719b0f8ba052de0bdba795f9b8",
+  "timing": {
+    "selection_digest": "e191bd74df21b5e2b6f93b098fb913af9a0cb8b577291e78c021f71815df9eff",
+    "max_steps": 1005,
+    "dt": 0.02,
+    "original": 780,
+    "post_stop_seconds": 1.0,
+    "seeds": [
+      13819183,
+      13819264
+    ],
+    "note": "Only the shared 20.1s controller clock is simulated; other cutoffs are retrospective counts. No retuning."
+  },
+  "selected": {
+    "immediate": false,
+    "speed": 0.32,
+    "aim": -0.015,
+    "transverse": 2.2,
+    "turn": 2.9,
+    "rest": 21
+  },
+  "episode": {
+    "stairs": {
+      "case": {
+        "case_id": "g1q-13819183-0-5",
+        "stage": 2,
+        "trial": {
+          "kind": "stairs",
+          "level": 5,
+          "side": 1,
+          "friction": 0.594079322778153,
+          "payload_kg": 0.2115739784981648,
+          "start_y": -0.0415951412005985,
+          "start_yaw": -0.0018800487957645884
+        },
+        "geometry": {
+          "height": 0.09,
+          "outer": 0.602,
+          "tread": 0.132,
+          "turn": true,
+          "bar_x": 0.0
+        },
+        "top_start": false,
+        "height_bias": 0.0014241824094010109,
+        "height_noise": 0.005,
+        "trigger_offset": 0.0
+      },
+      "delay": 1,
+      "bias": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "walk": {
+      "kind": "baffle",
+      "level": 0,
+      "side": 1,
+      "friction": 0.594079322778153,
+      "payload_kg": 0.2115739784981648,
+      "start_y": -0.0415951412005985,
+      "start_yaw": -0.0018800487957645884
+    },
+    "shift": [
+      0.0,
+      0.0
+    ]
+  },
+  "source_index": 5,
+  "offset": -2.85,
+  "dt": 0.02,
+  "poses_sha": "a02d7768c74ea43a3a033ca377f16a536525f6bc3506c6ebc2b87ebf882f5f51",
+  "results": {
+    "0": {
+      "case_id": "g1q-13819183-0-5",
+      "level": 0,
+      "mm": 90,
+      "lag": 1,
+      "baffle": true,
+      "aligned": true,
+      "passed": false,
+      "stable": false,
+      "contacts": false,
+      "fall": true,
+      "limits": false,
+      "peak_rate": 0.6905600135647487,
+      "peak_effort": 1.0,
+      "total_s": 16.020000000002,
+      "substeps": 8010,
+      "baffle_exit": {
+        "t": 8.159999999999394,
+        "xy": [
+          -0.8556585952262682,
+          -0.09424506483537436
+        ],
+        "yaw": 0.01848793342180734,
+        "speed": 0.3301909344114544,
+        "stance": 2,
+        "speed_ticks": 0,
+        "angle_ticks": 0
+      },
+      "at_stairs": {
+        "t": 8.159999999999394,
+        "xy": [
+          -0.8556585952262682,
+          -0.09424506483537436
+        ],
+        "yaw": 0.01848793342180734,
+        "speed": 0.3301909344114544,
+        "stance": 2,
+        "speed_ticks": 0,
+        "angle_ticks": 0
+      },
+      "stairs": {
+        "case_id": "g1q-13819183-0-5",
+        "mm": 90,
+        "lag": 1,
+        "strict": false,
+        "passed": false,
+        "score": 0,
+        "reached": false,
+        "fallen": true,
+        "timeout": false,
+        "off_course": false,
+        "numeric": false,
+        "phase": "ascent",
+        "contact_top": 1,
+        "up_steps": 393,
+        "steps": 393,
+        "angle_ticks": 0,
+        "angle_up_ticks": 0,
+        "speed_ticks": 0,
+        "peak_effort": 1.0,
+        "peak_rate": 0.6905600135647487,
+        "violations": false,
+        "ticks": 8010,
+        "x": 0.4572711692686759,
+        "y": 0.05149198307769296
+      },
+      "tail": null,
+      "net_after_baffle_s": 7.860000000002605
+    },
+    "1": {
+      "case_id": "g1q-13819183-0-5",
+      "level": 0,
+      "mm": 90,
+      "lag": 1,
+      "baffle": true,
+      "aligned": true,
+      "passed": true,
+      "stable": true,
+      "contacts": false,
+      "fall": false,
+      "limits": false,
+      "peak_rate": 0.6457203315969289,
+      "peak_effort": 0.8208385552247938,
+      "total_s": 27.27999999999576,
+      "substeps": 13640,
+      "baffle_exit": {
+        "t": 8.159999999999394,
+        "xy": [
+          -0.8556585952262682,
+          -0.09424506483537436
+        ],
+        "yaw": 0.01848793342180734,
+        "speed": 0.3301909344114544,
+        "stance": 2,
+        "speed_ticks": 0,
+        "angle_ticks": 0
+      },
+      "at_stairs": {
+        "t": 12.920000000000984,
+        "xy": [
+          -0.10644069684956144,
+          -0.026704027153140242
+        ],
+        "yaw": 0.017712594173431684,
+        "speed": 0.07033590873152917,
+        "stance": 4,
+        "speed_ticks": 0,
+        "angle_ticks": 0
+      },
+      "stairs": {
+        "case_id": "g1q-13819183-0-5",
+        "mm": 90,
+        "lag": 1,
+        "strict": true,
+        "passed": true,
+        "score": 30,
+        "reached": true,
+        "fallen": false,
+        "timeout": false,
+        "off_course": false,
+        "numeric": false,
+        "phase": "descent",
+        "contact_top": 4,
+        "up_steps": 551,
+        "steps": 668,
+        "angle_ticks": 0,
+        "angle_up_ticks": 0,
+        "speed_ticks": 0,
+        "peak_effort": 0.8208385552247938,
+        "peak_rate": 0.6457203315969289,
+        "violations": false,
+        "ticks": 13140,
+        "x": 1.0943648515923956,
+        "y": 0.9516414050396681
+      },
+      "tail": {
+        "stable": true,
+        "tail_fall": false,
+        "end_velocity": 0.03368434744304291,
+        "coast": 0.12908461285087605,
+        "max_tilt": 8.724412905952297,
+        "limit_pass": true,
+        "end_up": 0.999911641658527
+      },
+      "net_after_baffle_s": 18.119999999996367
+    }
+  },
+  "metrics": {
+    "test": [
+      {
+        "baffle": 144,
+        "aligned": 144,
+        "passed": 125,
+        "stable": 122,
+        "contacts": 0,
+        "fall": 19,
+        "limits": 5,
+        "n": 144,
+        "time": 23.190555555553562,
+        "where": {
+          "ascent": 13,
+          "descent": 7,
+          "handoff": 2
+        },
+        "reached_by_s": {
+          "15.6": 104,
+          "17.0": 121,
+          "18.0": 122,
+          "19.0": 122,
+          "20.1": 122
+        },
+        "mean_connector": 0.0,
+        "mean_switch_speed": 0.3218174591246328,
+        "mean_elapsed_success": 23.927704918030404,
+        "timeouts": 0,
+        "by_height": {
+          "48": [
+            23,
+            24
+          ],
+          "56": [
+            20,
+            24
+          ],
+          "64": [
+            20,
+            24
+          ],
+          "73": [
+            21,
+            24
+          ],
+          "82": [
+            21,
+            24
+          ],
+          "90": [
+            17,
+            24
+          ]
+        }
+      },
+      {
+        "baffle": 144,
+        "aligned": 142,
+        "passed": 129,
+        "stable": 126,
+        "contacts": 0,
+        "fall": 13,
+        "limits": 6,
+        "n": 144,
+        "time": 25.26319444444128,
+        "where": {
+          "descent": 6,
+          "ascent": 7,
+          "handoff": 3,
+          "registration": 2
+        },
+        "reached_by_s": {
+          "15.6": 2,
+          "17.0": 82,
+          "18.0": 114,
+          "19.0": 123,
+          "20.1": 126
+        },
+        "mean_connector": 3.6353521126771438,
+        "mean_switch_speed": 0.06012835228586783,
+        "mean_elapsed_success": 25.783809523806113,
+        "timeouts": 0,
+        "by_height": {
+          "48": [
+            22,
+            24
+          ],
+          "56": [
+            22,
+            24
+          ],
+          "64": [
+            22,
+            24
+          ],
+          "73": [
+            23,
+            24
+          ],
+          "82": [
+            18,
+            24
+          ],
+          "90": [
+            19,
+            24
+          ]
+        },
+        "paired": {
+          "previous": 122,
+          "candidate": 126,
+          "gain": 17,
+          "loss": 13,
+          "exact_p": 0.584664711728692
+        }
+      }
+    ],
+    "wide": [
+      {
+        "baffle": 95,
+        "aligned": 95,
+        "passed": 76,
+        "stable": 73,
+        "contacts": 1,
+        "fall": 19,
+        "limits": 5,
+        "n": 96,
+        "time": 22.474583333331637,
+        "where": {
+          "ascent": 12,
+          "handoff": 1,
+          "descent": 9,
+          "baffle": 1
+        },
+        "reached_by_s": {
+          "15.6": 64,
+          "17.0": 72,
+          "18.0": 73,
+          "19.0": 73,
+          "20.1": 73
+        },
+        "mean_connector": 0.0,
+        "mean_switch_speed": 0.33815700351892225,
+        "mean_elapsed_success": 23.56575342465535,
+        "timeouts": 0,
+        "by_height": {
+          "48": [
+            13,
+            16
+          ],
+          "56": [
+            13,
+            16
+          ],
+          "64": [
+            14,
+            16
+          ],
+          "73": [
+            13,
+            16
+          ],
+          "82": [
+            11,
+            16
+          ],
+          "90": [
+            9,
+            16
+          ]
+        }
+      },
+      {
+        "baffle": 95,
+        "aligned": 95,
+        "passed": 84,
+        "stable": 83,
+        "contacts": 1,
+        "fall": 11,
+        "limits": 2,
+        "n": 96,
+        "time": 24.42458333333057,
+        "where": {
+          "ascent": 11,
+          "baffle": 1,
+          "descent": 1
+        },
+        "reached_by_s": {
+          "15.6": 8,
+          "17.0": 60,
+          "18.0": 78,
+          "19.0": 82,
+          "20.1": 83
+        },
+        "mean_connector": 3.6117894736852554,
+        "mean_switch_speed": 0.05632532410650314,
+        "mean_elapsed_success": 25.31253012047878,
+        "timeouts": 0,
+        "by_height": {
+          "48": [
+            13,
+            16
+          ],
+          "56": [
+            14,
+            16
+          ],
+          "64": [
+            15,
+            16
+          ],
+          "73": [
+            15,
+            16
+          ],
+          "82": [
+            14,
+            16
+          ],
+          "90": [
+            12,
+            16
+          ]
+        },
+        "paired": {
+          "previous": 73,
+          "candidate": 83,
+          "gain": 17,
+          "loss": 7,
+          "exact_p": 0.06391465663909912
+        }
+      }
+    ]
+  },
+  "scope": "First 9cm test case; recorded poses from simulated dynamics, not live tracking."
+}

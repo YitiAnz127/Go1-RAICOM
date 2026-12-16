@@ -104,9 +104,63 @@ def goal(world, scene):
         decor(world,(x,y+side*.54,h+.002),(.075,.015,.0016),TEAL)
 
 
+def course_markings(world):
+    from walk_circuit import ORIGIN, DOCK, HALF, PATHS
+    from math import atan2, hypot
+    stripe=".075 .115 .135 1"
+    for point,w,h in [((2.5,0.),2.5,.009),((2.5,4.),2.5,.009),
+                      ((0.,2.),.009,2.),((5.,2.),.009,2.)]:
+        decor(world,(*(ORIGIN-point),.001),(w,h,.001),INK)
+    paths=[[DOCK,(4.70,2.60)],[(3.20,3.68),(2.26,3.68)],
+           [(1.55,2.96)]+[p[:2] for segment in PATHS for p in segment]+[DOCK]]
+    for path in paths:
+        for a,b in zip(path,path[1:]):
+            start,end=ORIGIN-a,ORIGIN-b
+            delta=end-start
+            centre=(start+end)*.5
+            decor(world,(*centre,.00085),(hypot(*delta)*.5+.01,.05,.00065),stripe,
+                  euler=f"0 0 {atan2(delta[1],delta[0])}")
+    for i,path in enumerate(PATHS):
+        xy=ORIGIN-path[-1][:2]
+        decor(world,(*xy,.0025),(.053,.001),AMBER if i!=2 else ".88 .16 .12 1","cylinder")
+    decor(world,(*(ORIGIN-DOCK),.003),(*HALF,.0014),".07 .34 .63 1")
+    for geo in world.findall("geom"):
+        key=geo.get("name","")
+        if key.startswith("baffle_"):
+            x,y,z=map(float,geo.get("pos").split())
+            dx,dy,h=map(float,geo.get("size").split())
+            decor(world,(x,y,z+h+.001),(dx+.001,dy+.001,.002),
+                  AMBER if "station" in key else TEAL)
+
+
 def decorate(root, scene, name):
     lighting(root)
     world = root.find("worldbody")
+    if name in ("steps","hurdle","circuit"):
+        for g in world.findall("geom"):
+            key=g.get("name","")
+            if key.startswith("stair_"):
+                x,y,z=map(float,g.get("pos").split())
+                a,b,h=map(float,g.get("size").split())
+                g.set("rgba",(".30 .43 .47 1",".35 .52 .56 1",".36 .60 .60 1")[int(key[-1])-1])
+                for side in (-1,1):
+                    decor(world,(x+side*(a-.009),y,z+h+.001),(.008,b,.001),WHITE)
+                    decor(world,(x,y+side*(b-.009),z+h+.001),(a,.008,.001),WHITE)
+            elif key=="bar":
+                g.set("rgba",".94 .35 .09 1")
+                x,y,z=map(float,g.get("pos").split())
+                for offset in (-.47,-.31,.31,.47):
+                    decor(world,(x,y+offset,2*z+.001),(.019,.038,.001),WHITE)
+        if name=="circuit":
+            course_markings(world)
+        elif name=="hurdle":
+            for sign in (-1,1):
+                decor(world,(.95,sign*.67,.001),(2.1,.008,.001),TEAL)
+        else:
+            x,y=scene.goal
+            for i in range(-4,5):
+                decor(world,(x+i*.114,y,.002),(.038,.028,.0015),TEAL)
+        return
     if name == "passage":
         for g in world.findall("geom"):
             key = g.get("name","")
@@ -164,6 +218,16 @@ def decorate(root, scene, name):
                       name=f"trim_{key}_{int(dz*1000)}")
         elif "chair" in key or "table" in key:
             g.set("rgba", INK if "leg" in key else ".72 .47 .28 1")
+        elif key.startswith("hazard_trunk_"):
+            x,y,z=map(float,g.get("pos").split())
+            r,h=map(float,g.get("size").split())
+            g.set("rgba",".36 .265 .203 1")
+            for dz,dy,scale in ((.18,.09,1.),(.61,-.05,.78)):
+                decor(world,(x,y+dy,z+h+dz),(.52*scale,.54*scale,.68*scale),
+                      ".20 .43 .30 1","ellipsoid")
+            decor(world,(x,y,.52),(r+.002,.024),AMBER,"cylinder")
+        elif key.startswith("hazard_stone_"):
+            g.set("rgba",".42 .475 .46 1")
         elif "post_" in key:
             g.set("rgba", ".33 .42 .48 1")
     if outdoors:
@@ -206,7 +270,9 @@ def decorate(root, scene, name):
 
 def display_model(robot, scene, name):
     root = ET.parse(ASSETS / "walk.xml").getroot()
-    if scene is not None:
+    if name in ("steps","hurdle","circuit"):
+        scene.install(root)
+    elif scene is not None:
         for world in root.findall("worldbody"):
             for g in world.findall("geom[@name='floor']"):
                 world.remove(g)

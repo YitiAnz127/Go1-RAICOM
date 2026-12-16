@@ -24,6 +24,7 @@ class Frame:
     action: str
     mocap: object = None
     command: tuple = ()
+    envelope: tuple = ()
 
 
 @dataclass
@@ -81,8 +82,15 @@ class Run:
         if self.origin is None:
             self.origin = d.time - .02
         mocap = (d.mocap_pos.copy(), d.mocap_quat.copy()) if len(d.mocap_pos) else None
+        rate=getattr(robot,"peak_rate",getattr(robot,"max_speed",None))
+        effort=getattr(robot,"peak_effort",getattr(robot,"max_effort",None))
+        guards=getattr(robot,"command_limits",None)
+        envelope=()
+        if rate is not None and effort is not None and guards is not None:
+            margin=min(np.min(d.qpos[7:19]-guards[:,0]),np.min(guards[:,1]-d.qpos[7:19]))
+            envelope=(float(rate),float(effort),float(margin))
         self._send(Frame(round(d.time-self.origin, 8), d.qpos.copy(),
-                         float(np.linalg.norm(d.qvel[:2])), action, mocap, command))
+                         float(np.linalg.norm(d.qvel[:2])), action, mocap, command,envelope))
 
     def replay(self, path, seconds):
         from passage_view import build, load_pair

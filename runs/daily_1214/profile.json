@@ -1,0 +1,32 @@
+{
+  "crossing": true,
+  "turn": 0.55,
+  "yaw_step": 0.3,
+  "turn_limit": 0.62,
+  "forward_step": 0.1,
+  "grade": 0.6766,
+  "grade_lift": 0.01656,
+  "grade_turn": 0.97487,
+  "gains": [
+    0.28428,
+    -0.03132,
+    -0.11813,
+    -0.17918,
+    0.13674,
+    -0.39673,
+    -0.19552,
+    -0.0032,
+    0.86457
+  ],
+  "approach": 0.38,
+  "brake_range": 1.19,
+  "approach_cap": 0.21,
+  "guard_drop": true,
+  "cliff_range": 2.35,
+  "hold": 0.44,
+  "terminal": 0.185,
+  "post_margin": 0.445,
+  "lookahead": 0.72,
+  "post_gain": 1.85,
+  "post_yaw": 0.46
+}

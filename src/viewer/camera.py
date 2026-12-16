@@ -31,6 +31,7 @@ class Camera:
         else:
             case = getattr(self.ready.scene, "case", "")
             follow = {"pedestrian": (76,-17,3.4), "threshold": (62,-22,2.65),
+                      "steps":(121,-32,2.65),"hurdle":(86,-16,2.40),
                       "indoor": (60,-26,2.55), "edge": (111,-26,2.25)}.get(case)
             if case in ("sidewalk", "indoor"):
                 near = next((b for b in getattr(self.ready.scene, "boxes", ()) if b.name.startswith("hazard_")), None)
@@ -39,6 +40,8 @@ class Camera:
                     az, elev, dist = follow or (111,-20,1.95)
                     follow = (-az if near.y < 0 else az, elev, dist)
             choice = [follow or (111,-20,1.95), (90,-11,1.54), (90,-80,3.7), (154,-18,1.72)]
+            if case=="circuit":
+                choice=[(-67,-48,2.78),(-90,-26,2.25),(-90,-89.8,6.42),(148,-32,2.4)]
         self.cam.azimuth, self.cam.elevation, self.cam.distance = choice[index]
         self.last_t = None
 
@@ -59,7 +62,9 @@ class Camera:
         # Only positions and transforms are needed. mj_forward would also
         # evaluate contact constraints, costly for the dense 100 m field.
         mujoco.mj_fwdPosition(self.model, d)
-        if self.ready.replay and self.index in (0,3):
+        if self.index==2 and getattr(self.ready.scene,"case",None)=="circuit":
+            self.cam.lookat[:]=(.30,1.48,0.)
+        elif self.ready.replay and self.index in (0,3):
             self.cam.lookat[:] = (-.78, 0., .17)
         else:
             i = 19 if self.ready.replay and self.index == 2 else 0
@@ -67,7 +72,8 @@ class Camera:
             target[2] -= .075
             if not self.ready.replay and self.ready.scene is not None:
                 case = self.ready.scene.case
-                lead = {"pedestrian": .72, "indoor": .53, "threshold": .57}.get(case, .35)
+                lead = {"pedestrian": .72, "indoor": .53, "threshold": .57,"steps":.135,"circuit":0.,
+                        "hurdle":.24}.get(case, .35)
                 target[0] += (lead,.11,.52,.19)[self.index]
                 if self.index == 0 and case == "pedestrian":
                     target[2] += .52

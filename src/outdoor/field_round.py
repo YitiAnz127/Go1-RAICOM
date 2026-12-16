@@ -21,7 +21,7 @@ from go1_ground.terrain import DepthCamera
 from go1_ground.evaluate import run_one
 from go1_pair import rotation
 
-ROOT=Path(__file__).resolve().parents[2]
+from src import ROOT
 RIGID=PROTOCOL["field"]
 
 
@@ -35,6 +35,9 @@ class ObservedDrive(FieldDrive):
 def controller(setup):
     """No case or seed enters controller creation."""
     kind=setup["method"]
+    if kind=="balance":
+        from balance_drive import build_controller
+        return build_controller(setup)
     if kind=="traction":
         p=Tread(**setup["profile"])
         vision=vision_setup(p)
@@ -111,6 +114,7 @@ def scene(job):
     hold=end_check(plant) if r["reached"] and not r["fallen"] else None
     fast=np.asarray(decimated)
     w95=float(np.degrees(np.percentile(np.linalg.norm(fast,axis=1),95))) if len(fast) else None
+    if setup.get("adaptation"):r.update(plant.walk.estimate_log())
     return dict(**r,hold=hold,stable=bool(r["strict"] and hold and hold["stable"]),
                 crashed=bool(r["fallen"] or hold and hold["fallen"]),reason=cause or plant.stop_reason,
                 worst_lean=plant.worst_lean,min_clearance=plant.min_height,angular95_50hz=w95,

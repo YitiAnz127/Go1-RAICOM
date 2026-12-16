@@ -26,7 +26,7 @@ def source():
     return Policy.load(POLICY.with_name("go1-walk-rough-s0.json"))
 
 
-def scene_model(scene):
+def scene_model(scene, *, compact=False):
     root = ET.parse(VENDOR / "assets/go1/walk.xml").getroot()
     for world in root.findall("worldbody"):
         for floor in world.findall("geom[@name='floor']"):
@@ -62,6 +62,12 @@ def scene_model(scene):
         conaffinity="0",
     )
     scene.install(root)
+    if compact:
+        # Training uses many independent copies. Only trim visual textures and
+        # unused arena space, never the contacts, integration or sensor timing.
+        for texture in root.findall(".//texture"):
+            texture.attrib.update(width="8", height="8")
+        ET.SubElement(root, "size", memory="512K")
     for geom in root.findall(".//geom[@group='5']"):
         if geom.get("contype") == "1":
             geom.set("conaffinity", "2")
@@ -174,6 +180,8 @@ class Go1Plant(Simulator):
                 else:
                     self.data.ctrl[:] = bounded
             mujoco.mj_step(self.model, self.data)
+            if getattr(self,"motion_probe",None) is not None and not getattr(self,"warming",False):
+                self.motion_probe.substep()
             self.physics_steps += 1
             # Observe actual joints at each physics substep, independently of command clipping.
             q = self.data.qpos[7:]
@@ -210,6 +218,16 @@ class Go1Plant(Simulator):
                     self.body_hit = True
 
     def step(self, vx, wz, lift=0.0):
+        gait = getattr(self, "curb_policy", None)
+        if gait is not None and vx > .0:
+            # The specialist already predicts the complete joint residual.
+            # Keep the normal actuator guard and every physics substep.
+            cmd = np.array([vx,0.,wz],np.float32)
+            if not getattr(self, "curb_running", False):
+                gait.reset(self.observation_last_action,self.last_action)
+            self.curb_running = True
+            return self.apply_walk(cmd,gait.step(self.observe(cmd),cmd))
+        self.curb_running = False
         boost = (
             self.low_speed_bias
             * np.clip(vx / 0.08, -1.0, 1.0)
@@ -239,6 +257,9 @@ class Go1Plant(Simulator):
             shift = np.array([lean, lean, -lean, -lean])
             action[1::3] += 0.42 * shift
             action[2::3] -= shift
+        return self.apply_walk(command,action)
+
+    def apply_walk(self,command,action):
         super().step(command=command, action=action)
         failed = self.body_hit or self.data.xmat[self.base, 8] < 0.62 or self.data.qpos[2] < 0.15
         if np.any(self.data.warning.number) or not np.isfinite(self.data.qpos).all():

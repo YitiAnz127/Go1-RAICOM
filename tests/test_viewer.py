@@ -15,18 +15,20 @@ from src.viewer.stream import Finish, Frame, Ready, Run, replay_frame
 
 class ViewerTests(unittest.TestCase):
     def test_number_mapping(self):
-        self.assertEqual(len(SCENES),19)
-        self.assertEqual(set(BY_ID), set(range(19)))
+        self.assertEqual(len(SCENES),24)
+        self.assertEqual(set(BY_ID), set(range(24)))
         for i,s in BY_ID.items():
             self.assertEqual(parse([str(i)]).case, s.case)
-        self.assertEqual(parse(["16"]).field_policy, "classic")
-        self.assertEqual(parse(["18"]).field_policy, "candidate")
+        self.assertEqual(parse(["16","--field-policy","classic"]).field_policy,"classic")
+        self.assertEqual(parse(["18"]).field_policy, "balance")
         self.assertEqual(parse(["--case","survey","--field-policy","candidate"]).scene.number,18)
         self.assertEqual(parse([]).case, "sidewalk")
 
     def test_bad_arguments_do_not_enter_a_different_scene(self):
-        for tokens in (["19"],["-1"],["15","--stress"],["--case","sidewalk","17"],
+        for tokens in (["24"],["-1"],["15","--stress"],["--case","sidewalk","17"],
                        ["--seconds","nan"],["--seconds","0"],["--seed","-2"],
+                       ["--case","grove","--surface","mixed"],["20","--field-policy","long"],
+                       ["19","--depth-only"],["16","--capture","."],["22","--model","test.onnx"],
                        ["--case","survey100","--surface","roots"]):
             with self.subTest(args=tokens), contextlib.redirect_stderr(StringIO()):
                 with self.assertRaises(SystemExit) as exc:
@@ -44,6 +46,41 @@ class ViewerTests(unittest.TestCase):
             self.assertIn(portable[key],portable["sha256"])
         for name in ("squat.npz","selection.json"):
             self.assertIn((Path(portable["imitation"]["directory"])/name).as_posix(),portable["sha256"])
+        for key in ("field","adaptive_jump","circuit_jump","stair_walk","daily_walk","walk_circuit","command_walk"):
+            if key in portable:self.assertEqual(portable[key],settings()[key])
+        for key in ("adaptive_jump","circuit_jump"):
+            if key in portable:
+                self.assertIn(portable[key],portable["sha256"])
+                bundle=json.loads((ROOT/portable[key]).read_bytes())
+                self.assertIn(bundle["weights"],portable["sha256"])
+        for entry in portable.get("command_walk",{}).values():
+            self.assertIn(entry["weights"],portable["sha256"])
+        for key in ("daily_walk","stair_walk"):
+            if key not in portable:continue
+            spec=json.loads((ROOT/portable[key]).read_bytes())
+            for path in (spec.get("curb_weights"),spec.get("descent",{}).get("weights")):
+                if path:self.assertIn(path,portable["sha256"])
+            for descent in spec.get("descent_by_delay",{}).values():
+                if descent:self.assertIn(descent["weights"],portable["sha256"])
+            for descent in spec.get("compact_descent",{}).get("by_delay",{}).values():
+                self.assertIn(descent["weights"],portable["sha256"])
+            if spec.get("shallow_descent"):
+                self.assertIn(spec["shallow_descent"]["weights"],portable["sha256"])
+        for cfg in portable.get("field",{}).get("profiles",{}).values():
+            if cfg.get("guidance"):self.assertIn(cfg["guidance"],portable["sha256"])
+            for policy in (cfg,cfg.get("mix"),cfg.get("choice")):
+                if policy and policy.get("weights"):
+                    self.assertIn(policy["weights"],portable["sha256"])
+            layers=[cfg]
+            if cfg.get("adaptation"):
+                a=cfg["adaptation"]
+                self.assertIn(a["observer"],portable["sha256"])
+                layers.extend([a["loose"],a["firm"]])
+            for layer in layers:
+                if layer.get("response"):
+                    self.assertIn(layer["response"]["weights"],portable["sha256"])
+                if layer.get("footpath",{}).get("network"):
+                    self.assertIn(layer["footpath"]["network"],portable["sha256"])
 
     def test_terrain_stream_uses_five_ticks_per_observation(self):
         run = Run(parse(["1","--seconds","0.2"]))

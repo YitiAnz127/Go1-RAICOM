@@ -8,42 +8,7 @@ from course_scene import FOOT_NAMES, FOOT_RADIUS
 from joint_env import JointCourseEnv
 from joint_policy import ACTION_LIMIT
 
-
-def leg_ik(point, lateral, thigh, calf):
-    """Solve normalized Go1 leg geometry in the hip frame, in joint radians."""
-    x, y, z = point
-    sagittal_z = -np.sqrt(max(1e-8, y*y + z*z - lateral*lateral))
-    abduction = (np.arctan2(z, y) - np.arctan2(sagittal_z, lateral) + np.pi) % (2*np.pi) - np.pi
-    distance2 = x*x + sagittal_z*sagittal_z
-    knee = -np.arccos(np.clip((distance2 - thigh*thigh - calf*calf) / (2*thigh*calf), -0.995, 0.995))
-    hip = np.arctan2(-x, -sagittal_z) - np.arctan2(calf*np.sin(knee), thigh + calf*np.cos(knee))
-    return np.array([abduction, hip, knee])
-
-
-def leg_forward(angles, lateral, thigh, calf):
-    abduction, hip, knee = angles
-    sagittal_z = -thigh*np.cos(hip) - calf*np.cos(hip+knee)
-    return np.array([
-        -thigh*np.sin(hip) - calf*np.sin(hip+knee),
-        lateral*np.cos(abduction) - sagittal_z*np.sin(abduction),
-        lateral*np.sin(abduction) + sagittal_z*np.cos(abduction),
-    ])
-
-
-def smoothstep(progress):
-    t = np.clip(progress, 0.0, 1.0)
-    return t*t*(3.0 - 2.0*t)
-
-
-def swing_point(start, target, t, clearance):
-    """Lift before moving forward, then lower at the completed foothold."""
-    high = max(start[2], target[2]) + clearance
-    xy = start[:2] + smoothstep((t - 0.28) / 0.48) * (target[:2] - start[:2])
-    if t < 0.28:
-        z = start[2] + smoothstep(t / 0.28) * (high - start[2])
-    else:
-        z = high + smoothstep((t - 0.76) / 0.24) * (target[2] - high)
-    return np.array([*xy, z])
+from stair_support import leg_ik, leg_forward, smoothstep, swing_point
 
 
 @dataclass(frozen=True)

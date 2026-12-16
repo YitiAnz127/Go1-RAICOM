@@ -9,7 +9,7 @@ from src.viewer.camera import Camera, PAIR_VIEWS, VIEWS
 from PyQt5 import QtCore as C, QtGui as G, QtWidgets as W
 from PyQt5.QtCore import Qt
 
-from src.viewer.catalog import BY_ID, FIELD, MANUAL, SURFACES, scene_args
+from src.viewer.catalog import BY_ID, FIELD, MANUAL, SKILLS, SURFACES, POLICIES, scene_args, policy_options
 from src.viewer.stream import Run, Ready, Finish, replay_frame
 from src.viewer.widgets import Scenes, Viewport, INK, TEAL, button, duration, icon, font
 
@@ -262,7 +262,7 @@ class Desktop(W.QMainWindow):
         if a.case == "survey":
             tags.insert(0,SURFACES[a.surface])
         if a.case in FIELD:
-            tags.insert(0,{"classic":"坡面拟合","candidate":"反馈候选","long":"长路策略"}[a.field_policy])
+            tags.insert(0,POLICIES[a.field_policy])
         if a.stress:
             tags.insert(0,"加压")
         if a.transfer:
@@ -488,9 +488,15 @@ class Desktop(W.QMainWindow):
         surface.setCurrentIndex(list(SURFACES).index(self.surface))
         if a.case == "survey":
             form.addRow("地面类型",surface)
+        if a.case in FIELD:
+            choices=policy_options(a.scene)
+            policy=W.QComboBox()
+            for name in choices:policy.addItem(POLICIES[name],name)
+            policy.setCurrentIndex(choices.index(a.field_policy))
+            if len(choices)>1:form.addRow("行走策略",policy)
         stress = W.QCheckBox("加大起伏和载荷，降低摩擦" if a.case in FIELD else "使用扰动测试")
         stress.setChecked(a.stress)
-        if not a.transfer and a.case in (*FIELD,"threshold","curb","ramp","pedestrian","edge","depth_loss"):
+        if not a.transfer and a.case in (*FIELD,*SKILLS,"threshold","curb","ramp","pedestrian","edge","depth_loss"):
             form.addRow("难度",stress)
         telemetry = W.QCheckBox("显示状态和实时数据")
         telemetry.setChecked(self.viewport.telemetry)
@@ -514,6 +520,7 @@ class Desktop(W.QMainWindow):
                 self.surface = a.surface
             self.seed = a.seed
             if a.case in FIELD:
+                a.field_policy=policy.currentData()
                 self.stress = a.stress
             if a != self.args:
                 self.start(a)

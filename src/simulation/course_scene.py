@@ -260,6 +260,8 @@ class ContactSimulator(Simulator):
             if self.guard_profile is not None:
                 self.guard_substep(held)
             mujoco.mj_step(self.model, self.data)
+            if getattr(self,"motion_probe",None) is not None:
+                self.motion_probe.substep()
             if self.monitor_limits:
                 self.audit_substep()
             grounded = False

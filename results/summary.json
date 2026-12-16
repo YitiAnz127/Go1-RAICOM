@@ -1,0 +1,209 @@
+{
+  "version": "go1-walk-1216",
+  "simulator": "MuJoCo 3.3.7",
+  "robot": "Unitree Go1",
+  "hardware_verified": false,
+  "manifest_sha256": "df7a5b052ebb8701febae077899afa86381b5b4adf9af8b2544a043b216e171a",
+  "trials_sha256": "5052a9d17c1b83bafaff52ddbda8993a55e453e7f4aa0f606bd8c122c21488c3",
+  "rows": 3180,
+  "groups": [
+    {
+      "platform": "Linux",
+      "scene": 17,
+      "group": "hard_a",
+      "description": "困难 A",
+      "cases": 160,
+      "passed": 120,
+      "falls": 23,
+      "joint_limits": 7,
+      "contacts": 0
+    },
+    {
+      "platform": "Linux",
+      "scene": 17,
+      "group": "hard_b",
+      "description": "困难 B",
+      "cases": 160,
+      "passed": 120,
+      "falls": 35,
+      "joint_limits": 9,
+      "contacts": 0
+    },
+    {
+      "platform": "Linux",
+      "scene": 17,
+      "group": "normal",
+      "description": "常规",
+      "cases": 48,
+      "passed": 48,
+      "falls": 0,
+      "joint_limits": 0,
+      "contacts": 0
+    },
+    {
+      "platform": "Linux",
+      "scene": 17,
+      "group": "extra_hard",
+      "description": "独立困难复测",
+      "cases": 160,
+      "passed": 122,
+      "falls": 28,
+      "joint_limits": 12,
+      "contacts": 0
+    },
+    {
+      "platform": "Windows",
+      "scene": 17,
+      "group": "hard_a",
+      "description": "困难 A",
+      "cases": 32,
+      "passed": 25,
+      "falls": 6,
+      "joint_limits": 0,
+      "contacts": 0
+    },
+    {
+      "platform": "Windows",
+      "scene": 17,
+      "group": "hard_b",
+      "description": "困难 B",
+      "cases": 32,
+      "passed": 24,
+      "falls": 5,
+      "joint_limits": 2,
+      "contacts": 0
+    },
+    {
+      "platform": "Windows",
+      "scene": 17,
+      "group": "normal",
+      "description": "常规",
+      "cases": 12,
+      "passed": 12,
+      "falls": 0,
+      "joint_limits": 0,
+      "contacts": 0
+    },
+    {
+      "platform": "Windows",
+      "scene": 17,
+      "group": "extra_hard",
+      "description": "独立困难复测",
+      "cases": 160,
+      "passed": 119,
+      "falls": 31,
+      "joint_limits": 11,
+      "contacts": 0
+    },
+    {
+      "platform": "Linux",
+      "scene": 18,
+      "group": "mixed",
+      "description": "短程混合地形",
+      "cases": 480,
+      "passed": 420,
+      "falls": 32,
+      "joint_limits": 11,
+      "contacts": 0
+    },
+    {
+      "platform": "Linux",
+      "scene": 21,
+      "group": "standard",
+      "description": "常规三级台阶",
+      "cases": 160,
+      "passed": 160,
+      "falls": 0,
+      "joint_limits": 0,
+      "contacts": null
+    },
+    {
+      "platform": "Linux",
+      "scene": 21,
+      "group": "hard",
+      "description": "困难台阶",
+      "cases": 160,
+      "passed": 157,
+      "falls": 0,
+      "joint_limits": 2,
+      "contacts": null
+    },
+    {
+      "platform": "Linux",
+      "scene": 21,
+      "group": "hard_delay",
+      "description": "困难台阶，增加 20 ms 延迟",
+      "cases": 160,
+      "passed": 150,
+      "falls": 7,
+      "joint_limits": 3,
+      "contacts": null
+    },
+    {
+      "platform": "Linux",
+      "scene": 22,
+      "group": "regular",
+      "description": "常规",
+      "cases": 320,
+      "passed": 303,
+      "falls": 4,
+      "joint_limits": 1,
+      "contacts": 7
+    },
+    {
+      "platform": "Linux",
+      "scene": 22,
+      "group": "shift",
+      "description": "扰动",
+      "cases": 320,
+      "passed": 295,
+      "falls": 12,
+      "joint_limits": 2,
+      "contacts": 12
+    },
+    {
+      "platform": "Linux",
+      "scene": 22,
+      "group": "slippery",
+      "description": "低摩擦",
+      "cases": 320,
+      "passed": 245,
+      "falls": 39,
+      "joint_limits": 19,
+      "contacts": 27
+    },
+    {
+      "platform": "Linux",
+      "scene": 23,
+      "group": "regular",
+      "description": "常规连续赛道",
+      "cases": 144,
+      "passed": 143,
+      "falls": 0,
+      "joint_limits": 0,
+      "contacts": 1
+    },
+    {
+      "platform": "Linux",
+      "scene": 23,
+      "group": "stress",
+      "description": "困难连续赛道",
+      "cases": 192,
+      "passed": 180,
+      "falls": 5,
+      "joint_limits": 2,
+      "contacts": 4
+    },
+    {
+      "platform": "Linux",
+      "scene": 9,
+      "group": "commands",
+      "description": "全向变向指令",
+      "cases": 160,
+      "passed": 160,
+      "falls": 0,
+      "joint_limits": 0,
+      "contacts": null
+    }
+  ]
+}

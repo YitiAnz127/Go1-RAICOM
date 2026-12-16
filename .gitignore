@@ -1,6 +1,7 @@
 # Local interpreters, secrets, caches and IDE settings
 .go1-python.local
 .venv/
+.venv-lab/
 venv/
 .env
 .env.*
@@ -34,22 +35,47 @@ src/raicom/raicom_mission_signs.npz
 !/docs/preview.png
 !/docs/EVALUATION.md
 
-# Publish only inference files that the 19 viewer entries actually load.
+# The 24-scene desktop release only needs the manifest and its listed resources.
 /runs/**
-!/runs/mini2_go1_20261212/
-!/runs/go1_selected_b/
-!/runs/unified_depth_gpu_20261212/
-!/runs/pass_equal_verified_dec13/
-!/runs/walk_dec13_pm/
 !/runs/viewer.json
-!/runs/mini2_go1_20261212/fit.json
+!/runs/daily_1214/
+!/runs/go1_1214/
+!/runs/go1_1215/
+!/runs/go1_1215b/
+!/runs/go1_selected_b/
+!/runs/mini2_go1_20261212/
+!/runs/pass_equal_verified_dec13/
+!/runs/stair_1214/
+!/runs/unified_depth_gpu_20261212/
+!/runs/daily_1214/profile.json
+!/runs/go1_1214/balance.npz
+!/runs/go1_1215/curb.npz
+!/runs/go1_1215/daily.json
+!/runs/go1_1215/manual.npz
+!/runs/go1_1215/trail.npz
+!/runs/go1_1215b/circuit_jump.json
+!/runs/go1_1215b/circuit_jump.npz
+!/runs/go1_1215b/compact_0.npz
+!/runs/go1_1215b/firm_recovery.npz
+!/runs/go1_1215b/grip.npz
+!/runs/go1_1215b/hurdle.json
+!/runs/go1_1215b/hurdle.npz
+!/runs/go1_1215b/loose_recovery.npz
+!/runs/go1_1215b/motion.npz
+!/runs/go1_1215b/stairs.json
+!/runs/go1_1215b/step_direct.npz
+!/runs/go1_1215b/step_lag.npz
+!/runs/go1_1215b/terrain_recovery.npz
+!/runs/go1_1215b/terrain_risk.npz
 !/runs/go1_selected_b/motion.npz
 !/runs/go1_selected_b/selection.json
 !/runs/go1_selected_b/squat.npz
+!/runs/mini2_go1_20261212/fit.json
+!/runs/pass_equal_verified_dec13/paired_poses.npz
+!/runs/pass_equal_verified_dec13/passage.json
+!/runs/stair_1214/actors.npz
+!/runs/stair_1214/walk.json
 !/runs/unified_depth_gpu_20261212/reference.controller.json
 !/runs/unified_depth_gpu_20261212/reference.onnx
 !/runs/unified_depth_gpu_20261212/vision.controller.json
 !/runs/unified_depth_gpu_20261212/vision.onnx
-!/runs/pass_equal_verified_dec13/passage.json
-!/runs/pass_equal_verified_dec13/paired_poses.npz
-!/runs/walk_dec13_pm/field.json

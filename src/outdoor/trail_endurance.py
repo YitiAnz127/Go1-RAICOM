@@ -94,6 +94,7 @@ def check(job):
     result.update(stable=steady,hold=stop,reason=robot.stop_reason,
                   crashed=bool(result["fallen"] or stop and stop["fallen"]),
                   worst_lean=robot.worst_lean,min_clearance=robot.min_height,order=env.scene.order,crossings=clock)
+    if cfg.get("adaptation"):result.update(robot.walk.estimate_log())
     return result
 
 

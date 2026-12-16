@@ -1,4 +1,4 @@
-# Desktop playback and all 19 scenes. No CUDA runtime is required.
+# Desktop playback and all 24 local scenes. No CUDA runtime is required.
 numpy==2.1.3
 mujoco==3.3.7
 gymnasium==1.2.1

@@ -1,5 +1,5 @@
 {
-  "revision": "go1-walk-1213",
+  "revision": "go1-walk-1216",
   "robot": "Unitree Go1",
   "hardware": "go1_hardware.json",
   "manual_feedback": "runs/mini2_go1_20261212/fit.json",
@@ -64,7 +64,6 @@
     "runs/unified_depth_gpu_20261212/reference.onnx": "80c8620ef5aa7995b1324c033cf0f971ec5d3ffb6a38bd12f34e9530ec7e8bfc",
     "runs/unified_depth_gpu_20261212/vision.controller.json": "50f31130f9de316140e3aaa66330e93bf1c2f93ff340a05b0afa96d0b19243a4",
     "runs/unified_depth_gpu_20261212/vision.onnx": "65ce54627bf523b58cf640420b4513dcca0945e7fedb2b4067d4d8221bedef09",
-    "runs/walk_dec13_pm/field.json": "97f139218b8bdd13c0ef209b72a796ba5e01cf6cb6de7d63d509834bc4af2b33",
     "vendor/weeble/LICENSE": "86c3b27ce176e79b04c54146f9c73453e6e3d2b52e02a5f27ad9caead5ba2b7a",
     "vendor/weeble/assets/go1/LICENSE-Menagerie": "2b794acf1e250f5545ae5a47d81e5685ea5488ce077d1087ed8be5f81e9ba5c0",
     "vendor/weeble/assets/go1/LICENSE-Playground": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
@@ -76,6 +75,221 @@
     "vendor/weeble/assets/go1/walk.provenance.json": "257ef4e3b1d4349d6551a4f58bae5712ae21fff46d1cd545866bacbf9aab9f4c",
     "vendor/weeble/assets/go1/walk.xml": "5f9e9cbae6732c9da3a6b6db9d6d48529ed7652d2c23ae5bda69f9191b7f162f",
     "vendor/weeble/policies/go1-walk-rough-s0.json": "ff3e23520b9a929351b7e4de7079dd77f3ab933a7b265829f14c0cce49946a17",
-    "vendor/weeble/policies/go1-walk-s0.json": "42138b2b29663a8f72575af7354ab59b60f381446ee9e4ec2b45d83a0881a982"
-  }
+    "vendor/weeble/policies/go1-walk-s0.json": "42138b2b29663a8f72575af7354ab59b60f381446ee9e4ec2b45d83a0881a982",
+    "runs/daily_1214/profile.json": "c4b8b169d47e144303e43f75ecc9f2ba0abf9bf0f3ba3aaba8fae1dbb6b2819d",
+    "runs/stair_1214/walk.json": "fefee58de84221ed69aa0a071fdad1f17bc394662d8ec979dae3971121473ef9",
+    "runs/stair_1214/actors.npz": "bbdd798aa5d0e3e99a2daf6a9e8ad35bce3394925cdacf3961f312c4166821df",
+    "runs/go1_1214/balance.npz": "2bb623902ee61ff0a7b6f66bfd543c69012f509f53dbd98e98effbf6dc6a721a",
+    "runs/go1_1215/daily.json": "eb14b5f2f9aa98e78995c745adf121487209ebeb5dfdb026c0a3c5786462180a",
+    "runs/go1_1215/curb.npz": "8cbce2fb4663ec93ca2e977119ecb94641bd1ad67fc5c85a7347fa8cf6f20f85",
+    "runs/go1_1215/manual.npz": "639d4d4cbb1308d85680ed463f4da3ab5f46ca811456e62a9a216a60c3d5f405",
+    "runs/go1_1215/trail.npz": "580b50a0915408486e98699af0c3cc313667e8785960260a04b722e62184834b",
+    "runs/go1_1215b/circuit_jump.json": "a08c3187416a4baca3a67becfb334152ca6d956d7351600926819f99ec50f6de",
+    "runs/go1_1215b/circuit_jump.npz": "b348ca241e301df56ec96a92a9df645e1b9181eb8776f2cc9522d4a4483cf0de",
+    "runs/go1_1215b/compact_0.npz": "ec26d1189b4fbf703435f2a259fa60b3c15831973da0870815b3deb42c2ce534",
+    "runs/go1_1215b/hurdle.json": "d7407bb7a8ac7da9e8e422abe857dba61fc606b766989dcc4d67b335a093d3a0",
+    "runs/go1_1215b/hurdle.npz": "bf6f60b0e006b3df6d776c39238b9a20a042df4d6085bc0e762cd0e938f665aa",
+    "runs/go1_1215b/motion.npz": "c25f3b559e8c82557161cf9b3581a38163dd16c3ec2f4cd052b32209a25535b9",
+    "runs/go1_1215b/stairs.json": "70d4244d9062eb07d38f4410c3c7c3e8b6b4f1d2d7f5c5d52e9cf0513737971d",
+    "runs/go1_1215b/step_direct.npz": "f5fee88f00bd9d587f5b82e7891d75518569785ba9e82a3b29221972e1c1627a",
+    "runs/go1_1215b/step_lag.npz": "9ce0f0cf82cebe9ea6dc1a886c5c081c2d15fc0cd54f19e9cfbde716c53e2332",
+    "runs/go1_1215b/terrain_risk.npz": "4bc695f36f3904efcd8b7655007ab5943c448224172ba769265825792dedb66e",
+    "runs/go1_1215b/terrain_recovery.npz": "b10bbe353c59154ff75e2fc4f34d6888ca388bd6e16519cbed203aca7391b446",
+    "runs/go1_1215b/grip.npz": "cc32429f0d910a4030cf4931640e91a1a3ada218a11205c3a5ce36825b3fd779",
+    "runs/go1_1215b/loose_recovery.npz": "c86ec99f8d188fdf74f2e84fb526788a6373a1cfa934f38f164e55da43b35c99",
+    "runs/go1_1215b/firm_recovery.npz": "2f4db0cda6811442645e71805e2bec475142ba62f7f633349382f7ae83240caf"
+  },
+  "daily_walk": "runs/go1_1215/daily.json",
+  "stair_walk": "runs/go1_1215b/stairs.json",
+  "adaptive_jump": "runs/go1_1215b/hurdle.json",
+  "walk_circuit": {
+    "adjust": {
+      "3": [
+        0.006,
+        0.053
+      ],
+      "4": [
+        0.012,
+        0.045
+      ],
+      "8": [
+        0.032,
+        -0.082
+      ],
+      "9": [
+        0.014,
+        -0.068
+      ],
+      "2": [
+        0.0,
+        0.018
+      ],
+      "7": [
+        0.0,
+        -0.015
+      ]
+    },
+    "align_x": 2.62,
+    "align_side": 0.28,
+    "unstick": 0.27,
+    "brake_steps": 5,
+    "entry_x": 4.635,
+    "pivot_x": 4.53,
+    "pivot_y": 3.592,
+    "plant_steps": 21,
+    "station_pad": 0.077,
+    "walk_damping": [
+      0.282,
+      5.32
+    ],
+    "corner_yaw": 0.65,
+    "knee_space": [
+      0.009,
+      0.038,
+      0.86
+    ]
+  },
+  "field": {
+    "default": [
+      "survey100",
+      "grove"
+    ],
+    "profiles": {
+      "survey": {
+        "method": "balance",
+        "weights": "runs/go1_1215/trail.npz",
+        "speed": 0.5,
+        "center": 2.45,
+        "side": 0.45,
+        "caution": 0.005,
+        "confirm_ground": true,
+        "approach": 1.18,
+        "finish_speed": 0.145,
+        "grade": true,
+        "brake": 6,
+        "steer_damping": 0.35,
+        "footpath": {
+          "weights": [
+            1.0,
+            0.8,
+            0.65,
+            1.45,
+            0.72,
+            0.7,
+            0.3
+          ],
+          "threshold": 0.024,
+          "bend": 0.145,
+          "memory": 0.14,
+          "response": 0.7,
+          "reach": 0.83,
+          "feed": 0.14,
+          "network": "runs/go1_1215b/terrain_risk.npz",
+          "mode": "mixed",
+          "unknown": 0.3
+        },
+        "response": {
+          "weights": "runs/go1_1215b/terrain_recovery.npz",
+          "strength": 1.0
+        }
+      },
+      "survey100": {
+        "method": "balance",
+        "weights": "runs/go1_1215/trail.npz",
+        "speed": 0.5,
+        "center": 2.45,
+        "side": 0.45,
+        "caution": 0.005,
+        "confirm_ground": true,
+        "approach": 1.18,
+        "finish_speed": 0.145,
+        "grade": true,
+        "brake": 6,
+        "steer_damping": 0.35,
+        "adaptation": {
+          "observer": "runs/go1_1215b/grip.npz",
+          "cut": 0.45,
+          "until": 0.56,
+          "loose": {
+            "response": {
+              "weights": "runs/go1_1215b/loose_recovery.npz",
+              "strength": 1.0
+            }
+          },
+          "firm": {
+            "footpath": {
+              "weights": [
+                1.0,
+                0.8,
+                0.65,
+                1.45,
+                0.72,
+                0.7,
+                0.3
+              ],
+              "threshold": 0.008,
+              "bend": 0.081,
+              "memory": 0.056,
+              "response": 0.7,
+              "reach": 0.83,
+              "feed": 0.41
+            },
+            "response": {
+              "weights": "runs/go1_1215b/firm_recovery.npz",
+              "strength": 1.0
+            }
+          },
+          "ground_support": {
+            "rise": true,
+            "wait": 2.5
+          }
+        }
+      },
+      "push": {
+        "method": "balance",
+        "weights": "runs/go1_1214/balance.npz",
+        "speed": 0.485,
+        "center": 2.45,
+        "side": 0.45,
+        "caution": 0.005,
+        "confirm_ground": true,
+        "approach": 1.2,
+        "finish_speed": 0.14,
+        "brake": 6,
+        "steer_damping": 0.3
+      },
+      "grove": {
+        "method": "balance",
+        "weights": "runs/go1_1215/trail.npz",
+        "speed": 0.45,
+        "center": 2.45,
+        "side": 0.45,
+        "caution": 0.005,
+        "confirm_ground": true,
+        "approach": 1.18,
+        "finish_speed": 0.145,
+        "grade": true,
+        "brake": 6,
+        "steer_damping": 0.35,
+        "reinspect": true,
+        "buffer": 0.46
+      }
+    }
+  },
+  "command_walk": {
+    "manual": {
+      "weights": "runs/go1_1215/manual.npz",
+      "tracking": {}
+    },
+    "motion": {
+      "weights": "runs/go1_1215b/motion.npz",
+      "tracking": {
+        "position": 2.14,
+        "heading": 4.12,
+        "limit": 0.07,
+        "fade": 0.9993
+      }
+    }
+  },
+  "circuit_jump": "runs/go1_1215b/circuit_jump.json"
 }

@@ -67,6 +67,9 @@ class SurveyControl:
         self.support=0
         return 0.,0.,0.
 
+    def drop_suspected(self,x,y,z,near):
+        return np.count_nonzero(near&(z<-.26))>=2 or np.count_nonzero(near&(x<.99)&(z<-.19))>=3
+
     def act(self,obs):
         t=float(obs["t"])
         stamp=float(obs.get("depth_source_t",t))
@@ -89,11 +92,15 @@ class SurveyControl:
         front=(x>.27)&(x<1.4)&(abs(y)<.32)
         near=ahead|front
         # Treat a large negative return as a discontinuity, not a steeper desired heading.
-        if np.count_nonzero(near&(z<-.26))>=2 or np.count_nonzero(near&(x<.99)&(z<-.19))>=3:
+        if self.drop_suspected(x,y,z,near):
             self.latch=True
             return self.stop("edge")
         upright=(x>.23)&(x<1.95)&((abs(y)<.46)|(abs(lat)<.42))
-        if np.count_nonzero(upright&(z>.24+.10*np.maximum(0.,x-.9)))>=2:
+        obstacle=np.count_nonzero(upright&(z>.24+.10*np.maximum(0.,x-.9)))>=2
+        watcher=getattr(getattr(self,"track",None),"watcher",None)
+        if watcher is not None:
+            obstacle=watcher.obstructed(obs,x,y,z,lat,upright,obstacle)
+        if obstacle:
             self.expires=t+.62
         if t<self.expires:return self.stop("vertical")
         if t<self.blind:return self.stop("reacquire")

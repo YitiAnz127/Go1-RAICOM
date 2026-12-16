@@ -128,7 +128,8 @@ class Scenes(W.QListWidget):
             self.scrollToItem(self.currentItem(), W.QAbstractItemView.EnsureVisible)
 
     def fit(self, height):
-        h = min(36,max(28,(height-6*26-5)//19))
+        headers=self.count()-len(SCENES)
+        h = min(36,max(28,(height-headers*26-5)//len(SCENES)))
         for i in range(self.count()):
             item = self.item(i)
             size = C.QSize(160,26 if item.data(Qt.UserRole) is None else h)
@@ -141,6 +142,20 @@ class Scenes(W.QListWidget):
 
 
 PHASES = {
+    "approach":"接近障碍","ascent":"上阶","transfer":"重心转移","turn":"登顶转向",
+    "descent":"下阶","settle":"检查站稳","crouch":"预压","thrust":"起跳",
+    "airborne":"腾空","landing":"落地缓冲","continue":"落地后行走","stand":"停车",
+    "push_left":"受到向左侧推","push_right":"受到向右侧推","recover":"恢复平衡",
+    "steady":"恢复行走","field":"地形跟随","edge":"临边停车","depth_loss":"深度中断",
+    "moving_crossing":"等待行人通过","brake_for_crossing":"为横穿目标减速","depth_passage":"通道对正",
+    "riser_support":"登上路缘","depth_cliff":"检测到落差",
+    "search":"林间行走","detour":"绕开障碍","vertical":"障碍前停车","ground_verified":"复核坡面",
+    "one_sided":"检查两侧支撑","reacquire":"恢复深度","stale":"等待新观测",
+    "maze":"进入挡板区","maze_turn":"绕开挡板","alignment":"台阶前对齐",
+    "finish_approach":"准备返程跳障","park":"四足停靠",
+    **{f"slalom_{i}":"通过挡板区" for i in range(11)},
+    **{f"walk_to_{i}":f"前往第 {i+1} 站" for i in range(4)},
+    **{f"station_{i}":f"第 {i+1} 站停车" for i in range(4)},
     "walk":"自主行走", "start":"起步", "manual":"手动控制", "sweep":"蹲起跟随",
     "cadence":"变频踏步", "reach":"跟随转向", "downward_edge":"检测到临边",
     "missing_depth":"深度数据中断", "crossing_person":"行人避让", "rough":"地形跟随",
@@ -281,6 +296,18 @@ class Viewport(W.QWidget):
                 p.drawText(50,y,143,34,Qt.AlignVCenter,title+"   ·   "+phase)
             return
         q = frame.qpos
+        if frame.envelope and self.width()>680:
+            rate,effort,margin=frame.envelope
+            label=f"关节峰值   速度 {rate:.0%}   力矩 {effort:.0%}    当前角度余量 {math.degrees(margin):.1f}°"
+            p.setFont(font(12,True))
+            w=G.QFontMetrics(p.font()).horizontalAdvance(label)+26
+            x=self.width()-w-16
+            yy=16 if x>width+28 else 56
+            p.setPen(Qt.NoPen)
+            p.setBrush(G.QColor(15,39,44,207))
+            p.drawRoundedRect(x,yy,w,33,8,8)
+            p.setPen(G.QColor("#ffb379" if max(rate,effort)>.95 or margin<.05 else "#e6f9f7"))
+            p.drawText(x+13,yy,w-26,33,Qt.AlignVCenter,label)
         lean = math.degrees(math.acos(max(-1.,min(1.,1.-2.*(q[4]**2+q[5]**2)))))
         metrics = [("速度",f"{frame.speed:.2f} m/s"),("倾角",f"{lean:.1f}°")]
         if cam.ready.goal is not None:
@@ -288,7 +315,8 @@ class Viewport(W.QWidget):
             if cam.ready.scene.case == "edge":
                 metrics.append(("中心距边缘", f"{cam.ready.scene.feature_x-q[0]:.2f} m"))
             else:
-                metrics.append(("距目标",f"{math.hypot(goal[0]-q[0],goal[1]-q[1]):.2f} m"))
+                title="距停靠区" if cam.ready.scene.case=="circuit" else "距目标"
+                metrics.append((title,f"{math.hypot(goal[0]-q[0],goal[1]-q[1]):.2f} m"))
         elif frame.command:
             vx,vy,wz=frame.command
             metrics.append(("指令  前 / 侧 / 转", f"{vx:+.2f}  {vy:+.2f}  {wz:+.2f}"))
